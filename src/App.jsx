@@ -28,8 +28,10 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Finance Tracker</h1>
-      <p className="subtitle">Track your income and expenses</p>
+      <div className="app-header">
+        <h1>Finance Tracker</h1>
+        <p className="subtitle">Track your income and expenses</p>
+      </div>
 
       <Summary transactions={transactions} />
       <TransactionForm categories={categories} onAdd={handleAdd} />
