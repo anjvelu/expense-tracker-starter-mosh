@@ -4,9 +4,38 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg:              #0b0e0d;
+  --surface:         #131918;
+  --surface-2:       #1a2020;
+  --border:          #242c2a;
+  --border-subtle:   #1b2220;
+  --text-primary:    #ece8e1;
+  --text-secondary:  #7b8884;
+  --text-muted:      #424d4a;
+  --gold:            #c9a96e;
+  --gold-dim:        rgba(201, 169, 110, 0.13);
+  --income:          #4db87a;
+  --expense:         #d96060;
+  --radius:          3px;
+}
+
 body {
-  font-family: 'DM Sans', sans-serif;
-  background-color: #0b0d13;
-  color: #eef0f6;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
 }
