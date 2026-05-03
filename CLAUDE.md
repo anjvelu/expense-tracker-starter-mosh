@@ -15,11 +15,16 @@ No test framework is configured.
 
 ## Architecture
 
-This is a single-component React app (Vite + React 19). All logic lives in `src/App.jsx` — there are no sub-components, no routing, and no backend. State is in-memory only; transactions reset on page refresh.
+React 19 + Vite app with no routing and no backend. State is in-memory only; transactions reset on page refresh.
 
-**Known intentional bugs (part of the course exercises):**
-- `amount` is stored as a string in state, causing `reduce()` to concatenate strings instead of summing numbers — totals display incorrectly.
+`App.jsx` is the root — it owns the `transactions` array and the `categories` list, and passes them down as props. All other state lives in the child components:
+
+- **`Summary.jsx`** — receives `transactions`, computes `totalIncome`, `totalExpenses`, and `balance` internally.
+- **`TransactionForm.jsx`** — owns its own form state (description, amount, type, category). Calls `onAdd(transaction)` prop on submit; `App` appends the new transaction to state.
+- **`TransactionList.jsx`** — receives `transactions` and `categories`; owns its own `filterType` and `filterCategory` state.
+
+**Known intentional bug (part of the course exercises):**
 - Transaction #4 ("Freelance Work") is typed as `"expense"` but categorized as `"salary"` — a data inconsistency.
-- The UI has styling issues (no delete button wired up despite `.delete-btn` CSS existing).
+- The UI has no delete functionality despite `.delete-btn` CSS existing in `App.css`.
 
 This project is a starter for the [Claude Code course on codewithmosh.com](https://codewithmosh.com/p/claude-code) — bugs and rough edges are intentional teaching material.
